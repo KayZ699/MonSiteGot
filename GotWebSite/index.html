@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Of Thrones</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 50 50'%3E%3Cpath fill='%23FFD700' d='M25 5L30 20H45L33 28L38 43L25 35L12 43L17 28L5 20H20L25 5Z'/%3E%3C/svg%3E">
+            <div class="title">GAME OF THRONES</div>
+        </div>
+        <div class="nav-desktop">
+            <div class="nav-item">Maisons</div>
+            <div class="nav-item">Personnages</div>
+            <div class="nav-item">Lieux</div>
+            <div class="nav-item">Episodes</div>
+            <div class="nav-item">Contact</div>
+        </div>
+        <div class="burger" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </div>
+    
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-item">Maisons</div>
+        <div class="mobile-item">Personnages</div>
+        <div class="mobile-item">Lieux</div>
+        <div class="mobile-item">Episodes</div>
+        <div class="mobile-item">Contact</div>
+    </div>
+
+    <div class="hero">
+        <div class="carousel">
+           <div class="slide active" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22600%22%3E%3Crect fill=%22%231a1a2e%22 width=%221200%22 height=%22600%22/%3E%3C/svg%3E');">
+                <div class="slide-content">
+                    <h1>Winter is Coming</h1>
+                    <p>La devise des Stark résonne dans tout Westeros</p>
+                </div>
+            </div>
+           <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22600%22%3E%3Crect fill=%22%238B0000%22 width=%221200%22 height=%22600%22/%3E%3C/svg%3E');">
+                <div class="slide-content">
+                    <h1>Fire and Blood</h1>
+                    <p>Les dragons reviennent à Westeros</p>
+                </div>
+            </div>
+            <div class="slide" style="background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%221200%22 height=%22600%22%3E%3Crect fill=%22%232c3e50%22 width=%221200%22 height=%22600%22/%3E%3C/svg%3E');">
+                <div class="slide-content">
+                    <h1>The Iron Throne</h1>
+                    <p>Le siège du pouvoir absolu</p>
+                </div>
+            </div>
+        </div>
+        <div class="carousel-dots">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+        </div>
+        <div class="carousel-prev" onclick="prevSlide()">‹</div>
+        <div class="carousel-next" onclick="nextSlide()">›</div>
+    </div>
+
+    <div class="main-content">
+        <h2>Les Grandes Maisons de Westeros</h2>
+        <div class="houses-grid">
+            <div class="house-card" onclick="selectHouse(this)">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23708090' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='white' text-anchor='middle'%3EStark%3C/text%3E%3C/svg%3E">
+                <div class="house-info">
+                    <div class="house-name">Maison Stark</div>
+                    <div class="house-motto">Winter is Coming</div>
+                    <div class="house-price">Winterfell</div>
+                    <div class="add-btn">Découvrir</div>
+                </div>
+            </div>
+            <div class="house-card" onclick="selectHouse(this)">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23DC143C' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23FFD700' text-anchor='middle'%3ELannister%3C/text%3E%3C/svg%3E">
+                <div class="house-info">
+                    <div class="house-name">Maison Lannister</div>
+                    <div class="house-motto">Hear Me Roar</div>
+                    <div class="house-price">Casterly Rock</div>
+                    <div class="add-btn">Découvrir</div>
+                </div>
+            </div>
+            <div class="house-card" onclick="selectHouse(this)">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%231a1a1a' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23FF4500' text-anchor='middle'%3ETargaryen%3C/text%3E%3C/svg%3E">
+                <div class="house-info">
+                    <div class="house-name">Maison Targaryen</div>
+                    <div class="house-motto">Fire and Blood</div>
+                    <div class="house-price">Dragonstone</div>
+                    <div class="add-btn">Découvrir</div>
+                </div>
+            </div>
+            <div class="house-card" onclick="selectHouse(this)">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23FFD700' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23000' text-anchor='middle'%3EBaratheon%3C/text%3E%3C/svg%3E">
+                <div class="house-info">
+                    <div class="house-name">Maison Baratheon</div>
+                    <div class="house-motto">Ours is the Fury</div>
+                    <div class="house-price">Storm's End</div>
+                    <div class="add-btn">Découvrir</div>
+                </div>
+            </div>
+            <div class="house-card" onclick="selectHouse(this)">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23228B22' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='%23FFD700' text-anchor='middle'%3ETyrell%3C/text%3E%3C/svg%3E">
+                <div class="house-info">
+                    <div class="house-name">Maison Tyrell</div>
+                    <div class="house-motto">Growing Strong</div>
+                    <div class="house-price">Highgarden</div>
+                    <div class="add-btn">Découvrir</div>
+                </div>
+            </div>
+            <div class="house-card" onclick="selectHouse(this)">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect fill='%23FF8C00' width='300' height='200'/%3E%3Ctext x='50%25' y='50%25' font-size='24' fill='white' text-anchor='middle'%3EMartell%3C/text%3E%3C/svg%3E">
+                <div class="house-info">
+                    <div class="house-name">Maison Martell</div>
+                    <div class="house-motto">Unbowed, Unbent, Unbroken</div>
+                    <div class="house-price">Sunspear</div>
+                    <div class="add-btn">Découvrir</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-section">
+        <h2>Rejoignez la Garde de Nuit</h2>
+        <form id="contactForm">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Votre nom">
+                <div class="error" id="nameError"></div>
+            </div>
+            <div class="form-group">
+                <input type="text" id="email" placeholder="Votre corbeau (email)">
+                <div class="error" id="emailError"></div>
+            </div>
+            <div class="form-group">
+                <input type="text" id="house" placeholder="Votre maison">
+                <div class="error" id="houseError"></div>
+            </div>
+            <div class="form-group">
+                <textarea id="message" placeholder="Votre serment"></textarea>
+                <div class="error" id="messageError"></div>
+            </div>
+            <div class="submit-btn" onclick="submitForm()">Prêter Serment</div>
+        </form>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-title">Navigation</div>
+                <div>Maisons</div>
+                <div>Personnages</div>
+                <div>Lieux</div>
+            </div>
+            <div class="footer-section">
+                <div class="footer-title">Suivez-nous</div>
+                <div>Facebook</div>
+                <div>Twitter</div>
+                <div>Instagram</div>
+            </div>
+            <div class="footer-section">
+                <div class="footer-title">Légal</div>
+                <div>Mentions légales</div>
+                <div>CGU</div>
+                <div>Confidentialité</div>
+            </div>
+        </div>
+        <div class="copyright">© 2024 Game of Thrones - Winter is Coming</div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('active');
+        }
+
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function prevSlide() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        setInterval(nextSlide, 5000);
+
+        function selectHouse(card) {
+            const cards = document.querySelectorAll('.house-card');
+            cards.forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+        }
+
+        function submitForm() {
+            let valid = true;
+            const name = document.getElementById('name');
+            const email = document.getElementById('email');
+            const house = document.getElementById('house');
+            const message = document.getElementById('message');
+
+            document.getElementById('nameError').textContent = '';
+            document.getElementById('emailError').textContent = '';
+            document.getElementById('houseError').textContent = '';
+            document.getElementById('messageError').textContent = '';
+
+            name.classList.remove('invalid');
+            email.classList.remove('invalid');
+            house.classList.remove('invalid');
+            message.classList.remove('invalid');
+
+            if(name.value.length < 2) {
+                document.getElementById('nameError').textContent = 'Minimum 2 caractères';
+                name.classList.add('invalid');
+                valid = false;
+            }
+
+            if(email.value.length < 2 || !email.value.includes('@')) {
+                document.getElementById('emailError').textContent = 'Email invalide';
+                email.classList.add('invalid');
+                valid = false;
+            }
+
+            if(house.value.length < 2) {
+                document.getElementById('houseError').textContent = 'Minimum 2 caractères';
+                house.classList.add('invalid');
+                valid = false;
+            }
+
+            if(message.value.length < 2) {
+                document.getElementById('messageError').textContent = 'Minimum 2 caractères';
+                message.classList.add('invalid');
+                valid = false;
+            }
+
+            if(valid) {
+                alert('Votre serment a été enregistré !');
+                document.getElementById('contactForm').reset();
+            }
+        }
+    </script>
+</body>
+</html>
